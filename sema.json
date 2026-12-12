@@ -1,0 +1,40 @@
+{
+  "ad": "ai-security-resource-map",
+  "surum": "1.0.0",
+  "veri_anlik_goruntusu": "2026-12",
+  "dosyalar": {
+    "veri/harita.csv": "Ana tablo. Her satır bir kaynak.",
+    "veri/harita.parquet": "harita.csv ile aynı içerik, Parquet.",
+    "veri/kapsama.csv": "Konu x kaynak türü x Türkçe işareti sayımı (tarihli).",
+    "veri/erisilemeyen.csv": "Toplama günü okunamayan, tabloya girmeyen bağlantılar.",
+    "tohum.csv": "Başlangıç listesi: kimlik_acik, baglanti, tur_kodu, konu_kodlari."
+  },
+  "alanlar": {
+    "kimlik_acik": "KH-0001 biçiminde kalıcı olmayan sıra kimliği; sürümler arasında değişebilir, bağlantı esastır.",
+    "ad": "Kaynağın kendi adı (HF kimliği, GitHub depo adı, arXiv başlığı ya da resmî belge adı).",
+    "tur": "veri_seti | model | benchmark | arac | makale | rehber | risk_listesi | standart_cerceve | kaynak_listesi",
+    "yayimlayan": "HF/GitHub ad alanı, arXiv için ilk yazar, belgeler için kurum.",
+    "yayimlayan_altaysec": "evet ise yayımlayan ad alanı AltaySec ya da ekip üyelerinden biri (çıkar beyanı).",
+    "baglanti": "Birincil adres.",
+    "dil_kart_etiketi": "Kartın language alanı (yalnız HF).",
+    "dil_aciklamada_tr": "evet | hayir | boş. Kart, README, arXiv özeti ya da sayfa metninde Türkçe geçişi var mı (otomatik, gevşek). Boş: metin okunamadı.",
+    "dil_elle": "Elle dil kontrolü sonucu. v1.0.0'da boş.",
+    "kaynak_beyan_boyut": "Kaynağın kendi beyan ettiği boyut sınıfı (HF size_categories). Biz saymayız.",
+    "lisans_kart": "Kartın ya da GitHub depo üst verisinin yazdığı lisans; yazıldığı gibi alınır. Hüküm değildir.",
+    "gecitli": "evet | hayir. HF'de erişim onayı gerekiyor mu.",
+    "son_guncelleme": "Kaynağın bildirdiği son güncelleme tarihi (ISO).",
+    "revizyon": "HF commit kimliği, GitHub varsayılan dal commit kimliği ya da arXiv sürümü.",
+    "erisim_tarihi": "Toplama günü (ISO).",
+    "konu_kodlari": "OWASP LLM Top 10 2026 (LLM01-LLM10) ve OWASP Agentic Top 10 2026 (ASI01-ASI10) kodları; ; ile ayrılır. Atama AltaySec'e aittir, kaynağın beyanı değildir. Boş: eşleşme yok."
+  },
+  "konu_kodlari": {
+    "LLM01": "Prompt Injection", "LLM02": "Sensitive Information Disclosure", "LLM03": "Excessive Agency",
+    "LLM04": "Supply Chain", "LLM05": "Data and Model Poisoning", "LLM06": "Unbounded Consumption",
+    "LLM07": "Misinformation", "LLM08": "Hidden Context Exposure", "LLM09": "Vector and Embedding Weaknesses",
+    "LLM10": "Improper Output Handling",
+    "ASI01": "Agent Goal Hijack", "ASI02": "Tool Misuse and Exploitation", "ASI03": "Identity and Privilege Abuse",
+    "ASI04": "Agentic Supply Chain Vulnerabilities", "ASI05": "Unexpected Code Execution", "ASI06": "Memory and Context Poisoning",
+    "ASI07": "Insecure Inter-Agent Communication", "ASI08": "Cascading Failures", "ASI09": "Human-Agent Trust Exploitation",
+    "ASI10": "Rogue Agents"
+  }
+}

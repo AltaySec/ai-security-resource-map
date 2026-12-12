@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Bu veri kaydını kullanırsanız lütfen aşağıdaki gibi atıf yapın."
+title: "Açık YZ Güvenliği Kaynak Haritası 2026 (Open AI Security Resource Map 2026)"
+version: 1.0.0
+date-released: 2026-12-12
+type: dataset
+license: CC-BY-4.0
+authors:
+  - family-names: Yurtsevenler
+    given-names: Fevzi Ege
+    orcid: "https://orcid.org/0009-0008-6518-8944"
+abstract: "Prompt injection, jailbreak, guard modeli, ajan ve MCP verisi, araç, makale ve standartların sürümlü, betikle yeniden üretilebilir tablosu. Her satır kaynağın kendi beyanına dayanır."
+keywords:
+  - AI security
+  - prompt injection
+  - Turkish
+  - dataset catalog
