@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """veri/harita.csv -> veri/kapsama.csv (konu x kaynak turu x Turkce isareti) ve gorseller/kapsama.svg|png (sayisiz matris).
-Turkce isareti: kart dil etiketinde 'tr' var ya da kart/README/ozet metninde Turkce gecisi var. Elle dil kontrolu ayri sutundur ve bos olabilir."""
+Turkce isareti: kart dil etiketinde 'tr' var ya da kart/README/ozet metninde 'Turkce'/'Turkiye' gecisi var (gevsek).
+tr_kart_en_cok_4_dil: kart etiketinde 'tr' var ve etiket sayisi 4'u gecmiyor (cok dilli kartlar sayilmaz). Elle dil kontrolu ayri sutundur ve bos olabilir."""
 import csv, os, collections
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 rows = list(csv.DictReader(open(f'{KOK}/veri/harita.csv', encoding='utf-8')))
@@ -9,15 +10,19 @@ KONULAR = [f'LLM{i:02d}' for i in range(1, 11)] + [f'ASI{i:02d}' for i in range(
 TURLER = ['veri_seti', 'model', 'benchmark', 'arac', 'makale', 'rehber', 'risk_listesi', 'standart_cerceve', 'kaynak_listesi']
 
 def tr_kart(r): return 'tr' in [x.strip().lower() for x in r['dil_kart_etiketi'].split(';')]
+def tr_az_dilli(r):
+    """Kart dil etiketinde 'tr' var ve etiket sayisi en fazla 4 (cok dilli kartlar disarida)."""
+    e = [x.strip().lower() for x in r['dil_kart_etiketi'].split(';') if x.strip()]
+    return 'tr' in e and len(e) <= 4
 def tr_ac(r): return r['dil_aciklamada_tr'] == 'evet'
-hucre = collections.defaultdict(lambda: [0, 0, 0, 0])
+hucre = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
 for r in rows:
     for k in (r['konu_kodlari'].split(';') if r['konu_kodlari'] else ['kodsuz']):
         h = hucre[(k, r['tur'])]
-        h[0] += 1; h[1] += tr_kart(r); h[2] += tr_ac(r); h[3] += (tr_kart(r) or tr_ac(r))
+        h[0] += 1; h[1] += tr_kart(r); h[2] += tr_ac(r); h[3] += (tr_kart(r) or tr_ac(r)); h[4] += tr_az_dilli(r)
 with open(f'{KOK}/veri/kapsama.csv', 'w', newline='', encoding='utf-8') as f:
     w = csv.writer(f)
-    w.writerow(['konu_kodu', 'tur', 'kaynak_sayisi', 'tr_kart_etiketi', 'tr_aciklamada', 'tr_isaretli_herhangi', 'sayim_tarihi'])
+    w.writerow(['konu_kodu', 'tur', 'kaynak_sayisi', 'tr_kart_etiketi', 'tr_aciklamada', 'tr_isaretli_herhangi', 'tr_kart_en_cok_4_dil', 'sayim_tarihi'])
     for k in KONULAR:
         for t in TURLER:
             h = hucre.get((k, t))

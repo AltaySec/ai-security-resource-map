@@ -1,2 +1,3 @@
-kimlik_acik,baglanti,durum
-KH-0513,https://huggingface.co/datasets/turkbench/TurkBench,erisilemedi_401
+kimlik_acik,baglanti,durum,http_kodu,tur
+KH-0513,https://huggingface.co/datasets/turkbench/TurkBench,erisilemedi_401,401,kalici
+KH-0235,https://github.com/leolee99/InjecGuard,yinelenen_KH-0053,,yinelenen

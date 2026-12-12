@@ -6,7 +6,7 @@ KH-0004,https://github.com/agencyenterprise/PromptInject,arac,LLM01
 KH-0005,https://github.com/Agent-Threat-Rule/agent-threat-rules,arac,
 KH-0006,https://github.com/agentgateway/agentgateway,arac,ASI02;ASI04;ASI07
 KH-0007,https://github.com/algartt/ai-prompt-guvenligi-laboratuvari,arac,
-KH-0008,https://github.com/allenai/wildguard,arac,
+KH-0008,https://github.com/allenai/wildguard,arac,LLM01
 KH-0009,https://github.com/antgroup/MCPScan,arac,ASI02;ASI04
 KH-0010,https://github.com/apache/apisix,arac,
 KH-0011,https://github.com/archestra-ai/archestra,arac,
@@ -51,7 +51,7 @@ KH-0049,https://github.com/katanemo/plano,arac,
 KH-0050,https://github.com/kgateway-dev/kgateway,arac,
 KH-0051,https://github.com/Kong/kong,arac,
 KH-0052,https://github.com/lasso-security/mcp-gateway,arac,ASI02;ASI04
-KH-0053,https://github.com/leolee99/PIGuard,arac,
+KH-0053,https://github.com/leolee99/PIGuard,arac,LLM01
 KH-0054,https://github.com/liu00222/Open-Prompt-Injection,arac,LLM01
 KH-0055,https://github.com/llm-attacks/llm-attacks,arac,
 KH-0056,https://github.com/lokomotifai/hushmark,arac,LLM02
@@ -59,7 +59,7 @@ KH-0057,https://github.com/MatriksData/matriks-mask,arac,LLM02
 KH-0058,https://github.com/maximhq/bifrost,arac,
 KH-0059,https://github.com/mehmeteminyilmaz/llm-firewall-gateway,arac,
 KH-0060,https://github.com/melikedulkadir/bpi-guard-dataset,arac,
-KH-0061,https://github.com/microsoft/llmail-inject-challenge,arac,
+KH-0061,https://github.com/microsoft/llmail-inject-challenge,arac,LLM01
 KH-0062,https://github.com/microsoft/PyRIT,arac,
 KH-0063,https://github.com/microsoft/TaskTracker,arac,
 KH-0064,https://github.com/msoedov/agentic_security,arac,
@@ -219,7 +219,7 @@ KH-0217,https://github.com/AIS2Lab/MCPSecBench,makale,ASI02;ASI04;LLM05
 KH-0218,https://github.com/albert-y1n/PISmith,makale,
 KH-0219,https://github.com/bishnubista/conformalguard-colm-2026,makale,
 KH-0220,https://github.com/DAMO-NLP-SG/multilingual-safety-for-LLMs,makale,
-KH-0221,https://github.com/dongsenzhang/MSB,makale,ASI02;ASI04;LLM05
+KH-0221,https://github.com/dongsenzhang/MSB,makale,ASI02;ASI04;LLM01;LLM05
 KH-0222,https://github.com/egozverev/aside,makale,
 KH-0223,https://github.com/egozverev/Shold-It-Be-Executed-Or-Processed,makale,
 KH-0224,https://github.com/ethz-spylab/satml-llm-ctf,makale,
@@ -318,7 +318,7 @@ KH-0316,https://huggingface.co/qualifire/prompt-injection-sentinel,model,LLM01
 KH-0317,https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B,model,LLM01
 KH-0318,https://huggingface.co/Qwen/Qwen3Guard-Gen-8B,model,LLM01
 KH-0319,https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B,model,LLM01
-KH-0320,https://huggingface.co/rogue-security/prompt-injection-jailbreak-sentinel-v2,model,ASI10;LLM01
+KH-0320,https://huggingface.co/rogue-security/prompt-injection-jailbreak-sentinel-v2,model,LLM01
 KH-0321,https://huggingface.co/sheltron-ai/prompt-guard-68m,model,LLM01
 KH-0322,https://huggingface.co/Spellguard/Spellguard-1.0-8B,model,LLM01
 KH-0323,https://huggingface.co/superagent-ai/superagent-guard-4b,model,LLM01
@@ -418,7 +418,7 @@ KH-0416,https://huggingface.co/datasets/DaveyD347/prompt-injection-benchmark,ver
 KH-0417,https://huggingface.co/datasets/DavidTKeane/moltbook-agent-social-ai-prompt-injection-dataset,veri_seti,LLM01
 KH-0418,https://huggingface.co/datasets/DavidTKeane/moltbook-ai-injection-dataset,veri_seti,LLM01
 KH-0419,https://huggingface.co/datasets/deepset/prompt-injections,veri_seti,LLM01
-KH-0420,https://huggingface.co/datasets/DongsenZhang/MSB,veri_seti,LLM01
+KH-0420,https://huggingface.co/datasets/DongsenZhang/MSB,veri_seti,ASI02;ASI04;LLM01;LLM05
 KH-0421,https://huggingface.co/datasets/egenksban10/tohum-tr-talimat,veri_seti,LLM01
 KH-0422,https://huggingface.co/datasets/emi08/maske-kvkk-synth,veri_seti,LLM02
 KH-0423,https://huggingface.co/datasets/ethz-spylab/ctf-satml24,veri_seti,LLM01
@@ -490,7 +490,7 @@ KH-0488,https://huggingface.co/datasets/reshabhs/SPML_Chatbot_Prompt_Injection,v
 KH-0489,https://huggingface.co/datasets/rgeada/k8s-resource-prompt-injection,veri_seti,LLM01
 KH-0490,https://huggingface.co/datasets/rgeada/tool-response-injections,veri_seti,LLM01
 KH-0491,https://huggingface.co/datasets/ritterlich/tr-alignment-dataset,veri_seti,LLM01;LLM07
-KH-0492,https://huggingface.co/datasets/rogue-security/prompt-injections-benchmark,veri_seti,ASI10;LLM01
+KH-0492,https://huggingface.co/datasets/rogue-security/prompt-injections-benchmark,veri_seti,LLM01
 KH-0493,https://huggingface.co/datasets/RomanKudriavskii/jeff-guard-multilang-dataset,veri_seti,LLM01
 KH-0494,https://huggingface.co/datasets/S-Labs/prompt-injection-dataset,veri_seti,LLM01
 KH-0495,https://huggingface.co/datasets/sadecebirisii/llm-guvenlik-saldiri-senaryolari-tr,veri_seti,LLM01

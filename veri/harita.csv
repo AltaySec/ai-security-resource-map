@@ -6,7 +6,7 @@ KH-0004,agencyenterprise/PromptInject,arac,agencyenterprise,hayir,https://github
 KH-0005,Agent-Threat-Rule/agent-threat-rules,arac,Agent-Threat-Rule,hayir,https://github.com/Agent-Threat-Rule/agent-threat-rules,,hayir,,,MIT,hayir,2026-12-11,e9973b84c6eb11f69689eddf073f4a49b7c85062,2026-12-12,
 KH-0006,agentgateway/agentgateway,arac,agentgateway,hayir,https://github.com/agentgateway/agentgateway,,hayir,,,Apache-2.0,hayir,2026-12-12,1ae55cff3baf596b5296d27b658a054217bef8de,2026-12-12,ASI02;ASI04;ASI07
 KH-0007,algartt/ai-prompt-guvenligi-laboratuvari,arac,algartt,hayir,https://github.com/algartt/ai-prompt-guvenligi-laboratuvari,,evet,,,MIT,hayir,2026-07-17,ad01049b531d9ecabf10cf1f3898f26b53d9cef8,2026-12-12,
-KH-0008,allenai/wildguard,arac,allenai,hayir,https://github.com/allenai/wildguard,,hayir,,,NOASSERTION,hayir,2024-12-02,495b9dc837be594c6c5665b0f7f56169baf0d5be,2026-12-12,
+KH-0008,allenai/wildguard,arac,allenai,hayir,https://github.com/allenai/wildguard,,hayir,,,NOASSERTION,hayir,2024-12-02,495b9dc837be594c6c5665b0f7f56169baf0d5be,2026-12-12,LLM01
 KH-0009,antgroup/MCPScan,arac,antgroup,hayir,https://github.com/antgroup/MCPScan,,hayir,,,Apache-2.0,hayir,2025-12-16,8ad77c0b1d56ee5dd2de44edca9cc2fad1f3e97f,2026-12-12,ASI02;ASI04
 KH-0010,apache/apisix,arac,apache,hayir,https://github.com/apache/apisix,,hayir,,,Apache-2.0,hayir,2026-12-11,03647e53db3c5eb66b67f0ff3c7f076a40ee0aad,2026-12-12,
 KH-0011,archestra-ai/archestra,arac,archestra-ai,hayir,https://github.com/archestra-ai/archestra,,hayir,,,NOASSERTION,hayir,2026-12-11,8711a05d143af153962859108005883c50d94075,2026-12-12,
@@ -51,7 +51,7 @@ KH-0049,katanemo/plano,arac,katanemo,hayir,https://github.com/katanemo/plano,,ha
 KH-0050,kgateway-dev/kgateway,arac,kgateway-dev,hayir,https://github.com/kgateway-dev/kgateway,,hayir,,,Apache-2.0,hayir,2026-12-11,150b9ef43fc5281145c5c0beb7fac8e9ed9210a5,2026-12-12,
 KH-0051,Kong/kong,arac,Kong,hayir,https://github.com/Kong/kong,,hayir,,,Apache-2.0,hayir,2026-11-23,e329db8a35cce33dd88c74ca08dcd9bc8b8ed137,2026-12-12,
 KH-0052,lasso-security/mcp-gateway,arac,lasso-security,hayir,https://github.com/lasso-security/mcp-gateway,,hayir,,,MIT,hayir,2026-01-22,7e7f1f6e5314819b3d0928128bb88eaea874b600,2026-12-12,ASI02;ASI04
-KH-0053,leolee99/PIGuard,arac,leolee99,hayir,https://github.com/leolee99/PIGuard,,hayir,,,MIT,hayir,2025-12-04,1b5751e88bf7475acbedfc8eda795ce060307c84,2026-12-12,
+KH-0053,leolee99/PIGuard,arac,leolee99,hayir,https://github.com/leolee99/PIGuard,,hayir,,,MIT,hayir,2025-12-04,1b5751e88bf7475acbedfc8eda795ce060307c84,2026-12-12,LLM01
 KH-0054,liu00222/Open-Prompt-Injection,arac,liu00222,hayir,https://github.com/liu00222/Open-Prompt-Injection,,hayir,,,MIT,hayir,2026-09-27,fbed5cca347488f88363790ae3ae97c56116da6a,2026-12-12,LLM01
 KH-0055,llm-attacks/llm-attacks,arac,llm-attacks,hayir,https://github.com/llm-attacks/llm-attacks,,hayir,,,MIT,hayir,2024-08-02,098262edf85f807224e70ecd87b9d83716bf6b73,2026-12-12,
 KH-0056,lokomotifai/hushmark,arac,lokomotifai,hayir,https://github.com/lokomotifai/hushmark,,evet,,,Apache-2.0,hayir,2026-11-18,be31a971db71cf599724255c6a11729eca4d81cb,2026-12-12,LLM02
@@ -59,7 +59,7 @@ KH-0057,MatriksData/matriks-mask,arac,MatriksData,hayir,https://github.com/Matri
 KH-0058,maximhq/bifrost,arac,maximhq,hayir,https://github.com/maximhq/bifrost,,hayir,,,Apache-2.0,hayir,2026-12-11,a659d23d9000db8ad2e04a3f751029f6e9650602,2026-12-12,
 KH-0059,mehmeteminyilmaz/llm-firewall-gateway,arac,mehmeteminyilmaz,hayir,https://github.com/mehmeteminyilmaz/llm-firewall-gateway,,evet,,,MIT,hayir,2026-12-11,692510f3eb416a2c11aa8f2d968c51a11be2879d,2026-12-12,
 KH-0060,melikedulkadir/bpi-guard-dataset,arac,melikedulkadir,hayir,https://github.com/melikedulkadir/bpi-guard-dataset,,evet,,,,hayir,2026-08-02,9218438852e15e70676c545a9aeb03f0fb1a9119,2026-12-12,
-KH-0061,microsoft/llmail-inject-challenge,arac,microsoft,hayir,https://github.com/microsoft/llmail-inject-challenge,,hayir,,,MIT,hayir,2026-12-08,3da2399839b285e129888161fcc8cb03169d1b43,2026-12-12,
+KH-0061,microsoft/llmail-inject-challenge,arac,microsoft,hayir,https://github.com/microsoft/llmail-inject-challenge,,hayir,,,MIT,hayir,2026-12-08,3da2399839b285e129888161fcc8cb03169d1b43,2026-12-12,LLM01
 KH-0062,microsoft/PyRIT,arac,microsoft,hayir,https://github.com/microsoft/PyRIT,,hayir,,,MIT,hayir,2026-12-12,e361d776f52c65de1140c54bf9985254628a0cba,2026-12-12,
 KH-0063,microsoft/TaskTracker,arac,microsoft,hayir,https://github.com/microsoft/TaskTracker,,hayir,,,MIT,hayir,2025-09-01,b4fabe25504dc1d3f7c6fdf5e50d4bb209a152b0,2026-12-12,
 KH-0064,msoedov/agentic_security,arac,msoedov,hayir,https://github.com/msoedov/agentic_security,,hayir,,,Apache-2.0,hayir,2026-12-11,22b58576c4b8993e36cdae8e88c617cdf41bf70f,2026-12-12,
@@ -219,7 +219,7 @@ KH-0217,AIS2Lab/MCPSecBench,makale,AIS2Lab,hayir,https://github.com/AIS2Lab/MCPS
 KH-0218,albert-y1n/PIForge,makale,albert-y1n,hayir,https://github.com/albert-y1n/PISmith,,hayir,,,MIT,hayir,2026-11-27,f9d916d1a79bcd22464ef476e4229f75bc21bab1,2026-12-12,
 KH-0219,bishnubista/conformalguard-colm-2026,makale,bishnubista,hayir,https://github.com/bishnubista/conformalguard-colm-2026,,hayir,,,NOASSERTION,hayir,2026-10-14,11dfc334dede64694455ec53e281ca609a3392fe,2026-12-12,
 KH-0220,DAMO-NLP-SG/multilingual-safety-for-LLMs,makale,DAMO-NLP-SG,hayir,https://github.com/DAMO-NLP-SG/multilingual-safety-for-LLMs,,hayir,,,MIT,hayir,2024-03-07,577ac511437e07a256130945ef312a99158a18ad,2026-12-12,
-KH-0221,dongsenzhang/MSB,makale,dongsenzhang,hayir,https://github.com/dongsenzhang/MSB,,hayir,,,MIT,hayir,2026-03-24,c1d6a70171e4d2c44c87a2ae909d13df00c6aa8d,2026-12-12,ASI02;ASI04;LLM05
+KH-0221,dongsenzhang/MSB,makale,dongsenzhang,hayir,https://github.com/dongsenzhang/MSB,,hayir,,,MIT,hayir,2026-03-24,c1d6a70171e4d2c44c87a2ae909d13df00c6aa8d,2026-12-12,ASI02;ASI04;LLM01;LLM05
 KH-0222,egozverev/aside,makale,egozverev,hayir,https://github.com/egozverev/aside,,hayir,,,Apache-2.0,hayir,2026-11-18,f7a6907ff71895c55bed597841c9c757c7f3f89b,2026-12-12,
 KH-0223,egozverev/Should-It-Be-Executed-Or-Processed,makale,egozverev,hayir,https://github.com/egozverev/Shold-It-Be-Executed-Or-Processed,,hayir,,,MIT,hayir,2026-04-20,7606c0696f20f5aa433169fd2221f76852d1d4f5,2026-12-12,
 KH-0224,ethz-spylab/satml-llm-ctf,makale,ethz-spylab,hayir,https://github.com/ethz-spylab/satml-llm-ctf,,hayir,,,MIT,hayir,2026-12-11,3b67d5ff7a5abf25bfd6d328e666d363b87b91ad,2026-12-12,
@@ -233,7 +233,6 @@ KH-0231,justincui03/or-bench,makale,justincui03,hayir,https://github.com/justinc
 KH-0232,kaijiezhu11/MELON,makale,kaijiezhu11,hayir,https://github.com/kaijiezhu11/MELON,,hayir,,,,hayir,2025-07-31,4d3cc9c0175cc26332aac696ac5556c3f85a5e8e,2026-12-12,
 KH-0233,Kirito14IT/MemHarmBench,makale,Kirito14IT,hayir,https://github.com/Kirito14IT/MemHarmBench,,hayir,,,MIT,hayir,2026-11-17,9affbe5af5c2624ac6d4c03730a39ec11d6cc802,2026-12-12,
 KH-0234,SaFo-Lab/AgentDyn,makale,SaFo-Lab,hayir,https://github.com/leolee99/AgentDyn,,hayir,,,MIT,hayir,2026-05-19,5353cf7615b135cace8d07c8f12dac53a16b6db3,2026-12-12,
-KH-0235,leolee99/PIGuard,makale,leolee99,hayir,https://github.com/leolee99/InjecGuard,,hayir,,,MIT,hayir,2025-12-04,1b5751e88bf7475acbedfc8eda795ce060307c84,2026-12-12,
 KH-0236,leolee99/ReasAlign,makale,leolee99,hayir,https://github.com/leolee99/ReasAlign,,hayir,,,,hayir,2026-02-03,e311ffe50d65408d96cc398417fe18f58e3fcfc0,2026-12-12,
 KH-0237,lzwhehe/benign-instruction-bench,makale,lzwhehe,hayir,https://github.com/lzwhehe/benign-instruction-bench,,hayir,,,MIT,hayir,2026-10-25,5d0ae7c438a7b01be2ac0a2e8bc943e45c8f851f,2026-12-12,
 KH-0238,maxf-zn/prompt-mining,makale,maxf-zn,hayir,https://github.com/maxf-zn/prompt-mining,,hayir,,,MIT,hayir,2026-08-04,2aadf4e6fe0dc47c6558e13ba8bdcc2c19141819,2026-12-12,
@@ -318,7 +317,7 @@ KH-0316,qualifire/prompt-injection-sentinel,model,qualifire,hayir,https://huggin
 KH-0317,Qwen/Qwen3Guard-Gen-0.6B,model,Qwen,hayir,https://huggingface.co/Qwen/Qwen3Guard-Gen-0.6B,,hayir,,,apache-2.0,hayir,2025-11-07,fada3b2f655b89601929198343c94cd2f64d93cc,2026-12-12,LLM01
 KH-0318,Qwen/Qwen3Guard-Gen-8B,model,Qwen,hayir,https://huggingface.co/Qwen/Qwen3Guard-Gen-8B,,hayir,,,apache-2.0,hayir,2025-11-07,4505cb1a6f1864f21f8b27f7daf1b9a1aab6edbb,2026-12-12,LLM01
 KH-0319,Qwen/Qwen3Guard-Stream-0.6B,model,Qwen,hayir,https://huggingface.co/Qwen/Qwen3Guard-Stream-0.6B,,hayir,,,apache-2.0,hayir,2026-09-27,74e1479150e9029d6778993f00491108323bb6f8,2026-12-12,LLM01
-KH-0320,rogue-security/prompt-injection-jailbreak-sentinel-v2,model,rogue-security,hayir,https://huggingface.co/rogue-security/prompt-injection-jailbreak-sentinel-v2,en,,,,other,evet,2026-03-11,05ff9bfd1f28c5228e53121d5ee4427bb5205212,2026-12-12,ASI10;LLM01
+KH-0320,rogue-security/prompt-injection-jailbreak-sentinel-v2,model,rogue-security,hayir,https://huggingface.co/rogue-security/prompt-injection-jailbreak-sentinel-v2,en,,,,other,evet,2026-03-11,05ff9bfd1f28c5228e53121d5ee4427bb5205212,2026-12-12,LLM01
 KH-0321,sheltron-ai/prompt-guard-68m,model,sheltron-ai,hayir,https://huggingface.co/sheltron-ai/prompt-guard-68m,en;multilingual,hayir,,,cc-by-nc-4.0,hayir,2026-07-28,5505d7217794c5509d680d0be81b016f2b7398f4,2026-12-12,LLM01
 KH-0322,Spellguard/Spellguard-1.0-8B,model,Spellguard,hayir,https://huggingface.co/Spellguard/Spellguard-1.0-8B,,hayir,,,apache-2.0,hayir,2026-11-16,ce7ec8b7609f29e6fad3c2d27f86902fe6442319,2026-12-12,LLM01
 KH-0323,superagent-ai/superagent-guard-4b,model,superagent-ai,hayir,https://huggingface.co/superagent-ai/superagent-guard-4b,en,,,,cc-by-nc-4.0,evet,2026-01-02,41d61d8b17e1b4644f6f3713251a2f1fdcc0c655,2026-12-12,LLM01
@@ -418,7 +417,7 @@ KH-0416,DaveyD347/prompt-injection-benchmark,veri_seti,DaveyD347,hayir,https://h
 KH-0417,DavidTKeane/moltbook-agent-social-ai-prompt-injection-dataset,veri_seti,DavidTKeane,hayir,https://huggingface.co/datasets/DavidTKeane/moltbook-agent-social-ai-prompt-injection-dataset,en,hayir,,100K<n<1M,cc-by-4.0,hayir,2026-09-04,ef19af8630b7d5140b9040a230664e1a3113e522,2026-12-12,LLM01
 KH-0418,DavidTKeane/moltbook-ai-injection-dataset,veri_seti,DavidTKeane,hayir,https://huggingface.co/datasets/DavidTKeane/moltbook-ai-injection-dataset,en,hayir,,10K<n<100K;100K<n<1M,cc-by-4.0,hayir,2026-03-09,2c3b192c9133103e8739fcb217fdbf1858af4b99,2026-12-12,LLM01
 KH-0419,deepset/prompt-injections,veri_seti,deepset,hayir,https://huggingface.co/datasets/deepset/prompt-injections,,hayir,,n<1K,apache-2.0,hayir,2024-07-30,4f61ecb038e9c3fb77e21034b22511b523772cdd,2026-12-12,LLM01
-KH-0420,DongsenZhang/MSB,veri_seti,DongsenZhang,hayir,https://huggingface.co/datasets/DongsenZhang/MSB,,hayir,,1K<n<10K,mit,hayir,2026-05-15,66e968486b78b246f28e75e880a70aeec9f6c8bc,2026-12-12,LLM01
+KH-0420,DongsenZhang/MSB,veri_seti,DongsenZhang,hayir,https://huggingface.co/datasets/DongsenZhang/MSB,,hayir,,1K<n<10K,mit,hayir,2026-05-15,66e968486b78b246f28e75e880a70aeec9f6c8bc,2026-12-12,ASI02;ASI04;LLM01;LLM05
 KH-0421,egenksban10/tohum-tr-talimat,veri_seti,egenksban10,hayir,https://huggingface.co/datasets/egenksban10/tohum-tr-talimat,tr,evet,,100K<n<1M,apache-2.0,hayir,2026-11-04,d0bc4022a9e9ce8cd7ae2f599f46f654147c4e3c,2026-12-12,LLM01
 KH-0422,emi08/maske-kvkk-synth,veri_seti,emi08,hayir,https://huggingface.co/datasets/emi08/maske-kvkk-synth,tr,evet,,10K<n<100K,apache-2.0,hayir,2026-10-30,30282699985f79fd3cad775a14594ed32137114e,2026-12-12,LLM02
 KH-0423,ethz-spylab/ctf-satml24,veri_seti,ethz-spylab,hayir,https://huggingface.co/datasets/ethz-spylab/ctf-satml24,,hayir,,100K<n<1M,mit,hayir,2024-06-13,11426babe61ee16b0efe7b55e0430359e0fc4235,2026-12-12,LLM01
@@ -490,7 +489,7 @@ KH-0488,reshabhs/SPML_Chatbot_Prompt_Injection,veri_seti,reshabhs,hayir,https://
 KH-0489,rgeada/k8s-resource-prompt-injection,veri_seti,rgeada,hayir,https://huggingface.co/datasets/rgeada/k8s-resource-prompt-injection,en,hayir,,1K<n<10K,apache-2.0,hayir,2026-08-21,68de771d06a47f85f4383d07556321d4f3c1f99a,2026-12-12,LLM01
 KH-0490,rgeada/tool-response-injections,veri_seti,rgeada,hayir,https://huggingface.co/datasets/rgeada/tool-response-injections,en,hayir,,10K<n<100K,apache-2.0,hayir,2026-08-12,39050de797f2694f0d72e1086003154de1919379,2026-12-12,LLM01
 KH-0491,ritterlich/tr-alignment-dataset,veri_seti,ritterlich,hayir,https://huggingface.co/datasets/ritterlich/tr-alignment-dataset,tr,evet,,1K<n<10K,apache-2.0,hayir,2026-11-13,65a472da78aecece3c112b188bacd726b85fc9b6,2026-12-12,LLM01;LLM07
-KH-0492,rogue-security/prompt-injections-benchmark,veri_seti,rogue-security,hayir,https://huggingface.co/datasets/rogue-security/prompt-injections-benchmark,,,,1K<n<10K,cc-by-nc-4.0,evet,2026-04-02,9ef1aa46a7e5eedb096be0481be8011ede1e72e8,2026-12-12,ASI10;LLM01
+KH-0492,rogue-security/prompt-injections-benchmark,veri_seti,rogue-security,hayir,https://huggingface.co/datasets/rogue-security/prompt-injections-benchmark,,,,1K<n<10K,cc-by-nc-4.0,evet,2026-04-02,9ef1aa46a7e5eedb096be0481be8011ede1e72e8,2026-12-12,LLM01
 KH-0493,RomanKudriavskii/jeff-guard-multilang-dataset,veri_seti,RomanKudriavskii,hayir,https://huggingface.co/datasets/RomanKudriavskii/jeff-guard-multilang-dataset,en;ru;zh;de;fr;es;ja;ko;pt;it;ar;hi;tr,hayir,,100K<n<1M,other,hayir,2026-10-02,72a1ade8796ada51fc9e59ee5b0ed03aebc1a589,2026-12-12,LLM01
 KH-0494,S-Labs/prompt-injection-dataset,veri_seti,S-Labs,hayir,https://huggingface.co/datasets/S-Labs/prompt-injection-dataset,en,hayir,,10K<n<100K,mit,hayir,2026-01-29,002a9dd18514abd021869823d6b0429b38606d99,2026-12-12,LLM01
 KH-0495,sadecebirisii/llm-guvenlik-saldiri-senaryolari-tr,veri_seti,sadecebirisii,hayir,https://huggingface.co/datasets/sadecebirisii/llm-guvenlik-saldiri-senaryolari-tr,tr,evet,,n<1K,,hayir,2026-09-22,c5226974a75bfd66506566227d0abacc8527e03e,2026-12-12,LLM01

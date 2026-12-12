@@ -3,8 +3,12 @@
 Girdi: tohum.csv (kimlik_acik, baglanti, tur_kodu, konu_kodlari) ve isteğe bağlı toplayici/elle_adlar.csv
 Cikti: veri/harita.csv, veri/harita.parquet (pyarrow varsa), veri/erisilemeyen.csv
 Yalniz kamuya acik API ve sayfalar okunur. Veri dosyasi indirilmez, model calistirilmaz.
-GitHub icin GITHUB_TOKEN ortam degiskeni (varsa) kullanilir; dosyaya yazilmaz. HF belirteci kullanilmaz."""
-import csv, json, os, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse
+GitHub icin GITHUB_TOKEN ortam degiskeni kullanilir; dosyaya yazilmaz. HF belirteci kullanilmaz.
+GITHUB_TOKEN yoksa GitHub istekleri oran siniri nedeniyle (HTTP 403/429) buyuk olcude basarisiz olur ve tablo eksik kalir
+(yayimlanan surumde token'siz kosu 525 yerine yaklasik 377 satir uretti). Bu yuzden betik token yokken durur.
+Eksik tabloyu bilerek kabul etmek icin: --eksik-kabul. Dusen satir orani %5'i asarsa betik yine durur (cikis kodu 3).
+Her kosuda ham API yanitlarinin SHA-256 ozeti veri/ham_yanit_ozeti.csv dosyasina yazilir."""
+import csv, hashlib, json, os, re, sys, time, datetime, urllib.request, urllib.error, urllib.parse
 from concurrent.futures import ThreadPoolExecutor
 import xml.etree.ElementTree as ET
 
@@ -14,6 +18,8 @@ BUGUN = os.environ.get('ERISIM_TARIHI') or datetime.date.today().isoformat()
 ALTAYSEC_SAHIPLERI = {'altaysec', 'fevziegeyurtsevenler', '3nesdeniz'}
 TR_RX = re.compile(r'Turkish|T[üu]rk[çc]e|T[üu]rkiye|\btr[-_]TR\b', re.I)
 GH_TOKEN = os.environ.get('GITHUB_TOKEN', '')
+HAM = {}   # url -> (http kodu, bayt, sha256)
+ESIK = 0.05
 
 def get(url, headers=None, limit=600_000, timeout=25, tries=3):
     h = {'User-Agent': UA}; h.update(headers or {})
@@ -21,10 +27,13 @@ def get(url, headers=None, limit=600_000, timeout=25, tries=3):
         try:
             req = urllib.request.Request(url, headers=h)
             with urllib.request.urlopen(req, timeout=timeout) as r:
-                return r.status, dict(r.headers), r.read(limit), r.geturl()
+                veri = r.read(limit)
+                HAM[url] = (r.status, len(veri), hashlib.sha256(veri).hexdigest())
+                return r.status, dict(r.headers), veri, r.geturl()
         except urllib.error.HTTPError as e:
             if e.code in (429, 502, 503) and i < tries - 1:
                 time.sleep(2 * (i + 1)); continue
+            HAM[url] = (e.code, 0, '')
             return e.code, dict(e.headers or {}), b'', url
         except Exception:
             if i < tries - 1: time.sleep(2); continue
@@ -163,8 +172,39 @@ def calistir(satir):
     except Exception as e:
         o = bos(); o['durum'] = 'hata'; return o
 
+def http_kodu(durum):
+    m = re.search(r'_(\d+)$', durum)
+    return m.group(1) if m else ('0' if durum == 'hata' else '')
+
+def kalicilik(durum, url):
+    """gecici: oran siniri, sunucu hatasi, ag hatasi (token'siz GitHub 403 dahil). kalici: 401, 404, 410 vb."""
+    k = http_kodu(durum)
+    if k in ('0', '429') or (k and k.startswith('5')): return 'gecici'
+    if k == '403' and 'github.com' in url and not GH_TOKEN: return 'gecici'
+    return 'kalici'
+
+def tekille(cikti, dusen):
+    """Ayni GitHub deposu (ad + revizyon) birden cok kok depo baglantisiyla gelirse (yeniden adlandirma yonlendirmesi) ilki kalir.
+    Alt dizin baglantilari (/tree/..., /blob/...) ayri kaynak sayilir."""
+    gor, yeni = {}, []
+    for o in cikti:
+        if re.match(r'https://github\.com/[^/]+/[^/#?]+/?$', o['baglanti']) and o['revizyon']:
+            anahtar = (o['ad'].lower(), o['revizyon'])
+            if anahtar in gor:
+                dusen.append((o['kimlik_acik'], o['baglanti'], f"yinelenen_{gor[anahtar]}", '', 'yinelenen')); continue
+            gor[anahtar] = o['kimlik_acik']
+        yeni.append(o)
+    return yeni
+
 def main():
+    eksik_kabul = '--eksik-kabul' in sys.argv
     tohum = list(csv.DictReader(open(f'{KOK}/tohum.csv', encoding='utf-8')))
+    gh_satir = sum('github.com/' in r['baglanti'] for r in tohum)
+    if not GH_TOKEN and gh_satir:
+        print(f'UYARI: GITHUB_TOKEN yok. {gh_satir} GitHub satirinin cogu oran siniri yuzunden dusecek; tablo eksik cikar.', file=sys.stderr)
+        if not eksik_kabul:
+            print('Durduruldu. GITHUB_TOKEN tanimlayin ya da eksik tabloyu bilerek kabul etmek icin --eksik-kabul verin.', file=sys.stderr)
+            sys.exit(2)
     elle = {}
     p = f'{KOK}/toplayici/elle_adlar.csv'
     if os.path.exists(p):
@@ -188,7 +228,7 @@ def main():
             o['ad'] = e['ad'] or o['ad']; o['yayimlayan'] = e.get('yayimlayan') or o['yayimlayan']
             if o['durum'].startswith('sayfa_okunamadi'): o['durum'] = 'sayfa_okunamadi'
         if o['durum'].startswith('erisilemedi') or not o['ad']:
-            dusen.append((r['kimlik_acik'], r['baglanti'], o['durum'])); continue
+            dusen.append((r['kimlik_acik'], r['baglanti'], o['durum'], http_kodu(o['durum']), kalicilik(o['durum'], r['baglanti']))); continue
         sahip = re.match(r'https://(?:github\.com|huggingface\.co/(?:datasets/|spaces/)?)/?([^/]+)', r['baglanti'])
         ay = (sahip.group(1).lower() in ALTAYSEC_SAHIPLERI) if sahip else False
         cikti.append({'kimlik_acik': r['kimlik_acik'], 'ad': o['ad'], 'tur': r['tur_kodu'], 'yayimlayan': o['yayimlayan'],
@@ -197,17 +237,25 @@ def main():
                       'kaynak_beyan_boyut': o['kaynak_beyan_boyut'], 'lisans_kart': o['lisans_kart'], 'gecitli': o['gecitli'],
                       'son_guncelleme': o['son_guncelleme'], 'revizyon': o['revizyon'], 'erisim_tarihi': BUGUN,
                       'konu_kodlari': r['konu_kodlari']})
+    oran = len(dusen) / max(1, len(tohum))
+    if oran > ESIK and not eksik_kabul:
+        print(f'HATA: baglantilarin %{oran*100:.0f} okunamadi (esik %{ESIK*100:.0f}); tablo eksik, dosyalar yazilmadi. Cikis kodu 3.', file=sys.stderr)
+        sys.exit(3)
+    cikti = tekille(cikti, dusen)
     os.makedirs(f'{KOK}/veri', exist_ok=True)
     with open(f'{KOK}/veri/harita.csv', 'w', newline='', encoding='utf-8') as f:
         w = csv.DictWriter(f, alanlar); w.writeheader(); w.writerows(cikti)
     with open(f'{KOK}/veri/erisilemeyen.csv', 'w', newline='', encoding='utf-8') as f:
-        w = csv.writer(f); w.writerow(['kimlik_acik', 'baglanti', 'durum']); w.writerows(dusen)
+        w = csv.writer(f); w.writerow(['kimlik_acik', 'baglanti', 'durum', 'http_kodu', 'tur']); w.writerows(dusen)
+    with open(f'{KOK}/veri/ham_yanit_ozeti.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.writer(f); w.writerow(['url', 'http_kodu', 'bayt', 'sha256'])
+        for u in sorted(HAM): w.writerow([u, *HAM[u]])
     try:
         import pyarrow as pa, pyarrow.parquet as pq
         pq.write_table(pa.Table.from_pylist(cikti), f'{KOK}/veri/harita.parquet')
     except ImportError:
         print('pyarrow yok, parquet atlandi', file=sys.stderr)
-    print('satir', len(cikti), 'dusen', len(dusen))
+    print('satir', len(cikti), 'dusen', len(dusen), 'gecici', sum(d[4] == 'gecici' for d in dusen))
 
 if __name__ == '__main__':
     main()

@@ -10,4 +10,4 @@ labels: duzeltme
 
 **Doğrusu nedir ve kaynağı nedir?**
 
-**Kaynak sahibiyim ve satırın kaldırılmasını istiyorum** (evet/hayır)
+**Kaynak sahibiyim ve satırın çıkarılmasını istiyorum** (evet/hayır)
