@@ -67,6 +67,26 @@ Aşağıdaki sayılar 2026-12 anlık görüntüsüne aittir. Konu ve tür kırı
 - Konu kodu atanamayan 213 kaynak (%41) `kodsuz` satırında görünür; 14'ü veri seti, model ya da benchmarktır. Bu satır, konu kurallarının neyi kaçırdığını gösterir. Yukarıdaki "yok" bulguları bu kaçırmalara açıktır.
 - Ajan ve MCP konularında (ASI01, ASI02, ASI04) Türkçe işaretli kaynak azdır. ASI01'de bir veri seti kart etiketiyle, bir benchmark açıklama metniyle işaretlidir; ASI02 ve ASI04'te birer veri seti kart etiketiyle işaretlidir. Kart etiketi taşıyan bu veri setlerinin kartları beş ya da daha çok dillidir.
 
+## Görseller
+
+Grafikler SVG dosyasıdır ve `docs/grafik/tr/` klasöründe yer alır.
+
+![Konu kodu ve kaynak türüne göre satır sayısı](docs/grafik/tr/konu-tur-isi.svg)
+
+![Konu koduna göre kaynak sayısı](docs/grafik/tr/konu-toplam.svg)
+
+![Kaynak türüne göre satır sayısı](docs/grafik/tr/tur-dagilimi.svg)
+
+## Figures
+
+The charts are SVG files in `docs/grafik/en/`.
+
+![Rows by topic code and source type](docs/grafik/en/konu-tur-isi.svg)
+
+![Number of sources per topic code](docs/grafik/en/konu-toplam.svg)
+
+![Rows by source type](docs/grafik/en/tur-dagilimi.svg)
+
 ## Sınırlar ve bilinen yanlılıklar
 
 - Tam sayım değildir. Seçim arama kaynaklarına ve anahtar sözcüklere bağlıdır. Prompt injection ve jailbreak fazla temsil edilir.
